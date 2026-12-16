@@ -1,0 +1,46 @@
+# Render blueprint for the NestManager API (free web service).
+# Render: New > Blueprint > pick this repository. Fill the "sync: false" values in the dashboard.
+# The free plan sleeps after 15 minutes without requests (about a minute to wake up),
+# so keep files in Supabase Storage and use an outside cron for the scheduled jobs.
+services:
+  - type: web
+    name: nestmanager-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1
+      - key: ENVIRONMENT
+        value: production
+      - key: AUTH_MODE
+        value: supabase
+      - key: STORAGE_BACKEND
+        value: supabase
+      - key: PAYMENT_GATEWAY
+        value: stripe
+      - key: ENABLE_SCHEDULER
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: BOOTSTRAP_OWNER_EMAIL
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: CRON_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PUBLIC_API_URL
+        sync: false

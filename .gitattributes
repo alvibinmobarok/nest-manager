@@ -1,0 +1,11 @@
+# Same line endings on Windows and Linux, so files never show as changed for no reason.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary

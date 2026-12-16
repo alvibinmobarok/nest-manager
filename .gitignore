@@ -1,0 +1,35 @@
+# Secrets: copy the .env.example files instead
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.sqlite3
+
+# Files the API stores in local mode
+backend/storage_local/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+
+# Test output
+e2e/artifacts/
+test-results/
+
+# Editors and OS (the team's shared VS Code setup is kept)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
