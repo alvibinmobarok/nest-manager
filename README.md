@@ -15,7 +15,7 @@ CSE470 Software Engineering, BRAC University, Section 08, Group 01.
 | Md Ashfaqul Awal | 22201868 | Operations & Communication | 16 Maintenance work orders, 17 Real-time chat and building group, 18 Real-time notifications, 19 Visitor pre-approval and gate log, 20 Complaints and rule violations |
 
 
-## Technology (approved by the course faculty)
+## Tech Stack
 
 - **Frontend:** React (Vite), React Router, Tailwind CSS, React Leaflet with OpenStreetMap, Recharts.
 - **Backend:** FastAPI with SQLAlchemy, Pydantic, APScheduler and ReportLab.
