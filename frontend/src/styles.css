@@ -1,0 +1,438 @@
+@import "tailwindcss";
+
+/*
+  NestManager visual system
+  - Subject: hostels and rental flats in Dhaka. The front desk key board
+    (room plates, a brass rail, numbered key tags on hooks) is the one
+    memorable element; everything else stays quiet.
+  - Colour: a cool whitewashed wall, bottle-green ink, the flag's green for
+    "free / paid", its red for "overdue / urgent", key-tag brass for
+    "waiting / reserved".
+  - Type: Barlow Condensed for numbers, room plates and page titles (painted
+    door-plate lettering); Hind Siliguri for reading (it also sets Bangla).
+*/
+
+@theme {
+  --color-wall: #f4f7f5;
+  --color-paper: #ffffff;
+  --color-ink: #112f2a;
+  --color-ink-soft: #52675f;
+  --color-line: #c5d3cc;
+  --color-line-soft: #e0e8e4;
+  --color-green: #006a4e;
+  --color-green-deep: #004d38;
+  --color-green-soft: #d6ebe2;
+  --color-red: #c8233a;
+  --color-red-soft: #f8dce0;
+  --color-brass: #9a6a0e;
+  --color-brass-bright: #d9a521;
+  --color-brass-soft: #f6e7c1;
+  --color-slate: #5e6b7d;
+  --color-slate-soft: #e3e7ee;
+
+  --font-sans: "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Hind Siliguri", ui-sans-serif, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.55;
+
+  --radius-tag: 6px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
+}
+
+@layer base {
+  html {
+    background: var(--color-wall);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-size: var(--text-base);
+    line-height: 1.55;
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-brass-bright);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  button:enabled, summary {
+    cursor: pointer;
+  }
+  ::selection {
+    color: var(--color-ink);
+    background: var(--color-brass-soft);
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  /* The sign-in illustration scales with the width of the front desk. */
+  .desk-wall {
+    background:
+      radial-gradient(ellipse at 15% 22%, #28655670, transparent 70%),
+      linear-gradient(135deg, #133f37, #0b2b26);
+  }
+  .desk-board {
+    display: none;
+    position: relative;
+    justify-content: space-around;
+    margin-top: clamp(3.5rem, 10vh, 7rem);
+    font-size: min(1vw, 1.75vh);
+  }
+  @media (min-width: 64rem) and (min-height: 33rem) {
+    .desk-board { display: flex; }
+  }
+  .desk-board::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 0.7em;
+    border-radius: 1em;
+    background: linear-gradient(#fff3c9, #e4b967 30%, #926328 80%, #5a3d13);
+    box-shadow: 0 0.45em 0.6em #00181280;
+  }
+  .desk-hook {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    user-select: none;
+    --rest: -5deg;
+  }
+  .desk-hook:nth-child(2) { --rest: 4deg; }
+  .desk-hook:last-child { --rest: -2deg; }
+  .desk-key {
+    position: relative;
+    pointer-events: none;
+    transform-origin: center 0.35em;
+    padding-top: 2.9em;
+    rotate: var(--rest);
+  }
+  .desk-tag {
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: 2.45em;
+    height: 3.55em;
+    border-radius: 0.4em 0.4em 0.95em 0.95em;
+    background: linear-gradient(135deg, #fffff8, #e4e6d7);
+    font: 600 2.85em var(--font-display);
+    padding-top: 0.35em;
+    color: var(--color-ink);
+    box-shadow: inset 0 1px 2px #fff9, inset 0 -0.08em #0003, 0.12em 0.38em 0.45em #041f1db0;
+  }
+  .desk-hook:nth-child(2) .desk-tag {
+    background: linear-gradient(135deg, #ffdd91, #daa349);
+    color: #503204;
+  }
+  .desk-hook:last-child .desk-tag {
+    background: linear-gradient(135deg, #34806b, #125541);
+    color: #fcf7df;
+  }
+  .desk-tag::before, .desk-tag::after {
+    content: "";
+    position: absolute;
+  }
+  .desk-tag::before {
+    top: 0.3em;
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    border: 0.08em solid #c39a55;
+    background: #13382f;
+    box-shadow: 0 1px 2px #0005;
+  }
+  .desk-tag::after {
+    bottom: 0.68em;
+    width: 0.55em;
+    border-bottom: 0.06em solid currentColor;
+    opacity: 0.6;
+  }
+  .desk-ring {
+    position: absolute;
+    left: 50%;
+    top: -0.35em;
+    width: 1.4em;
+    height: 4.8em;
+    border: 0.22em solid #f0d28d;
+    border-radius: 50%;
+    transform: translateX(-55%) rotate(-7deg);
+    clip-path: polygon(0 0,100% 0,100% 100%,45% 100%,45% 66%,0 66%);
+    box-shadow: inset 1px 0 1px #845322, 2px 1px 2px #031d18;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .desk-key {
+      rotate: var(--swing, var(--rest));
+      transform: perspective(55em) rotateX(var(--tilt, 0deg));
+      transition: rotate 650ms ease-out, transform 420ms ease-out;
+      transition-timing-function: linear(0, 0.28 9%, 1.13 26%, 1.24 34%, 1 51%, 0.94 62%, 1.015 83%, 1);
+    }
+    .desk-hook:hover .desk-key {
+      transition: rotate 110ms ease-out, transform 110ms ease-out;
+    }
+  }
+  [data-mode="dev"] {
+    /* Keep the search field in place as the list gets shorter. */
+    min-height: min(43rem, calc(100dvh - 5rem));
+  }
+  .demo-account { transition: border-color 150ms, background-color 150ms; }
+  .demo-avatar { background: var(--color-green-soft); color: var(--color-green-deep); }
+  .demo-account[data-role="owner"] .demo-avatar,
+  .demo-account[data-role="manager"] .demo-avatar {
+    background: var(--color-brass-soft);
+    color: #704b09;
+  }
+  .demo-account[data-role="maintenance_staff"] .demo-avatar,
+  .demo-account[data-role="gatekeeper"] .demo-avatar {
+    background: var(--color-slate-soft);
+    color: #354862;
+  }
+  /* Form controls share one shape so pages stay quiet. */
+  .control {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    border-radius: var(--radius-control);
+    padding: 0.5rem 0.7rem;
+    font-size: var(--text-base);
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+  input.control, select.control { min-height: 2.75rem; }
+  .control:hover {
+    border-color: #a9bab2;
+  }
+  .control:focus-visible {
+    outline: 2.5px solid var(--color-brass-bright);
+    outline-offset: 0;
+    border-color: var(--color-ink-soft);
+  }
+  .control:disabled {
+    background: var(--color-line-soft);
+    color: var(--color-ink-soft);
+  }
+  .control[aria-invalid="true"] {
+    border-color: var(--color-red);
+  }
+
+  /* ---------------------------------------------------------------- key board */
+  .rail {
+    position: relative;
+    padding-top: 0.75rem;
+  }
+  .rail::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #e2b84a, var(--color-brass) 80%);
+  }
+  .keytag {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 3rem;
+    height: 4rem;
+    padding-bottom: 0.45rem;
+    border-radius: var(--radius-tag) var(--radius-tag) 14px 14px;
+    border: 1.5px solid var(--color-green);
+    background: var(--color-paper);
+    color: var(--color-green-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1;
+    transform-origin: 50% -0.6rem;
+    transition: box-shadow 120ms ease;
+  }
+  /* the hook the tag hangs from */
+  .keytag::before {
+    content: "";
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    width: 2px;
+    height: 0.95rem;
+    margin-left: -1px;
+    background: var(--color-brass);
+  }
+  /* the punched hole */
+  .keytag::after {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-left: -0.3rem;
+    border-radius: 50%;
+    background: var(--color-wall);
+    box-shadow: inset 0 0 0 1.5px currentColor;
+    opacity: 0.55;
+  }
+  .keytag small {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+    margin-top: 0.15rem;
+    opacity: 0.85;
+  }
+  .keytag[data-status="occupied"] {
+    background: var(--color-green);
+    color: var(--color-paper);
+    border-color: var(--color-green);
+  }
+  .keytag[data-status="reserved"] {
+    background: var(--color-brass-soft);
+    color: #6d4a06;
+    border-color: var(--color-brass);
+  }
+  .keytag[data-status="maintenance"] {
+    color: var(--color-slate);
+    border-color: var(--color-slate);
+    border-style: dashed;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--color-slate-soft) 0 6px,
+      var(--color-paper) 6px 12px
+    );
+  }
+  .keytag[data-selected="true"] {
+    box-shadow: 0 0 0 3px var(--color-brass-bright);
+  }
+  button.keytag:hover {
+    box-shadow: 0 0 0 3px var(--color-green-soft);
+  }
+  button.keytag[data-selected="true"]:hover {
+    box-shadow: 0 0 0 3px var(--color-brass-bright);
+  }
+  .keytag-sm {
+    width: 2.1rem;
+    height: 2.8rem;
+    font-size: 1rem;
+    padding-bottom: 0.3rem;
+    border-radius: 5px 5px 10px 10px;
+  }
+  .keytag-sm::after {
+    top: 0.3rem;
+    width: 0.42rem;
+    height: 0.42rem;
+    margin-left: -0.21rem;
+  }
+  .keytag-sm::before {
+    top: -0.55rem;
+    height: 0.7rem;
+  }
+  .keytag-sm small {
+    display: none;
+  }
+  .swing {
+    animation: keyswing 900ms cubic-bezier(0.3, 0.6, 0.35, 1);
+  }
+  @keyframes keyswing {
+    0% {
+      transform: rotate(0deg);
+    }
+    22% {
+      transform: rotate(9deg);
+    }
+    50% {
+      transform: rotate(-6deg);
+    }
+    75% {
+      transform: rotate(2.5deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+
+  /* Room plate: the painted door number. */
+  .plate {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.1rem;
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    color: var(--color-ink);
+  }
+
+  dialog.sheet {
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    width: min(36rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 3rem);
+    box-shadow: 0 24px 60px -20px rgba(23, 48, 42, 0.45);
+  }
+  dialog.sheet::backdrop {
+    background: rgba(23, 48, 42, 0.42);
+  }
+  dialog.sheet[open] {
+    animation: sheet-in 160ms ease-out;
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  .toast-in {
+    animation: toast-in 180ms ease-out;
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  /* Leaflet: keep the map inside the panel's shape and quiet the chrome. */
+  .leaflet-container {
+    font-family: var(--font-sans);
+    background: var(--color-line-soft);
+    border-radius: var(--radius-panel);
+  }
+  .map-pin {
+    background: none;
+    border: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
